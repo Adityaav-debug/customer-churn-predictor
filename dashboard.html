@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnGuard Analytics Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Animated Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <h2>ChurnGuard</h2>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="predictor.html" class="nav-item">
+                <span class="nav-icon">🎯</span>
+                <span>Predictor</span>
+            </a>
+            <a href="#customers" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span>Customers</span>
+            </a>
+            <a href="#analytics" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span>Analytics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div class="user-info">
+                    <div class="user-name">Admin</div>
+                    <div class="user-role">Analyst</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Analytics Dashboard</h1>
+                <p class="subtitle">Real-time customer churn insights</p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search customers...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="refresh-btn" onclick="loadAllData()">
+                    <span>🔄</span> Refresh
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-section">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">👥</div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Total Customers</div>
+                    <div class="kpi-value" id="total-customers">-</div>
+                    <div class="kpi-change positive">+12.5% from last month</div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">⚠️</div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Churned Customers</div>
+                    <div class="kpi-value" id="churned-customers">-</div>
+                    <div class="kpi-change negative" id="churn-rate">-</div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">✓</div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Active Customers</div>
+                    <div class="kpi-value" id="active-customers">-</div>
+                    <div class="kpi-change positive">Retention strong</div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">💰</div>
+                <div class="kpi-content">
+                    <div class="kpi-label">Total Revenue</div>
+                    <div class="kpi-value" id="total-revenue">-</div>
+                    <div class="kpi-change positive" id="avg-monthly">-</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="charts-grid">
+
+            <!-- Churn Rate Gauge -->
+            <div class="chart-card span-1">
+                <div class="chart-header">
+                    <h3>Churn Rate</h3>
+                    <span class="chart-badge">Live</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="churnGaugeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Tenure Analysis -->
+            <div class="chart-card span-2">
+                <div class="chart-header">
+                    <h3>Churn by Tenure</h3>
+                    <span class="chart-badge">Analysis</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="tenureChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Revenue by Contract -->
+            <div class="chart-card span-2">
+                <div class="chart-header">
+                    <h3>Revenue by Contract Type</h3>
+                    <span class="chart-badge">Revenue</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Internet Service Distribution -->
+            <div class="chart-card span-1">
+                <div class="chart-header">
+                    <h3>Internet Service</h3>
+                    <span class="chart-badge">Distribution</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="internetChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Customer Table -->
+        <section class="table-section" id="customers">
+            <div class="table-header">
+                <h3>Customer Analysis (Top 100)</h3>
+                <div class="table-controls">
+                    <select id="page-select" onchange="changePage()">
+                        <option value="1">Page 1</option>
+                        <option value="2">Page 2</option>
+                        <option value="3">Page 3</option>
+                    </select>
+                    <button class="export-btn">📥 Export</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="customer-table">
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Gender</th>
+                            <th>Tenure</th>
+                            <th>Monthly</th>
+                            <th>Total</th>
+                            <th>Contract</th>
+                            <th>Internet</th>
+                            <th>Actual</th>
+                            <th>Predicted</th>
+                            <th>Risk %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customer-table-body">
+                        <tr>
+                            <td colspan="10" style="text-align: center; padding: 2rem;">
+                                <div class="loader-large"></div>
+                                <p style="margin-top: 1rem; color: #64748b;">Loading customer data...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

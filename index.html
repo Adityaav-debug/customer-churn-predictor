@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChurnGuard AI | Predictive Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Animated Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <div class="glass-card">
+      <h1>ChurnGuard AI</h1>
+
+      <p>
+        Harness the power of machine learning to predict customer retention with pinpoint precision.
+        Our neural engine analyzes <strong>21 parameters</strong> across <strong>7,000+ customers</strong> to help you
+        make data-driven decisions.
+      </p>
+
+      <div class="btn-container">
+        <a href="dashboard.html" class="btn btn-gold">
+          <span>📊</span>
+          <span>Analytics Dashboard</span>
+        </a>
+
+        <a href="predictor.html" class="btn">
+          <span>🎯</span>
+          <span>Quick Predictor</span>
+        </a>
+      </div>
+
+      <div class="features">
+        <div class="feature-pill">
+          <span>⚡</span>
+          <span>Real-time Analysis</span>
+        </div>
+        <div class="feature-pill">
+          <span>🎨</span>
+          <span>Interactive Charts</span>
+        </div>
+        <div class="feature-pill">
+          <span>🔒</span>
+          <span>ML Powered</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">7K+</div>
+        <div class="stat-label">Customers Analyzed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">21</div>
+        <div class="stat-label">Parameters Tracked</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Prediction Accuracy</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 40;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 25 + 's';
+        particle.style.animationDuration = (20 + Math.random() * 15) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    createParticles();
+  </script>
+
+</body>
+
+</html>
